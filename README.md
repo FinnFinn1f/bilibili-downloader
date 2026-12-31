@@ -58,7 +58,7 @@ Download video or audio from Bilibili video and bangumi pages: it muxes video an
 - 支持普通视频（`/video/BV…`、`av…`，含多 P）和番剧、影视（`/bangumi/play/ep…`、`ss…`）。多 P 可以切换分 P，番剧可以切换剧集，花絮、预告等按分区列出；文件名形如 `凡人修仙传 第1话 标题-480p.mp4`。
 - 番剧的会员剧集：没有大会员时 B 站只给几分钟的试看片段，面板会提示并只提供试看的单文件；登录有大会员的账号后就能下载完整的一集。
 - 合并下载期间保持屏幕常亮、不要切换 App，否则系统会暂停页面。下载中途网络卡住时，脚本会自动换用备用地址。
-- 安卓上 B 站页面本身可能显示不全：应用把页面宽度限制成了手机屏幕宽度，好让下载按钮和面板按手机尺寸显示。页面只是个背景，不影响下载。
+- 安卓上 B 站的电脑页面会整体缩小到刚好一屏宽（像手机浏览器里的“电脑版网页”），可以两指缩放；下载按钮和面板不受影响，始终保持手机上的大小。iPhone 上用 Safari 的“请求桌面网站”打开 B 站时也一样。
 
 ### 已知限制
 
@@ -132,7 +132,7 @@ Where files go:
 - Works with regular videos (`/video/BV…`, `av…`, multi-part included) and bangumi / shows (`/bangumi/play/ep…`, `ss…`). Switch parts or episodes in the panel; trailers and extras are listed by section. Files are named like `Title 第1话 Episode title-480p.mp4`.
 - Premium episodes of bangumi: without a Premium account Bilibili only serves a few minutes of preview. The panel says so and offers only that preview as a single file; sign in with a Premium account to download the whole episode.
 - Keep the screen on and stay in the page while a muxed download runs, or the system suspends it. If the network stalls mid-download, the script switches to a backup address by itself.
-- On Android, parts of Bilibili's own page may look cut off: the app limits the page width to the phone's screen so that the download button and panel show at phone size. The page is only a backdrop; downloads are not affected.
+- On Android, Bilibili's desktop page is zoomed out to fit the screen width (like "Desktop site" in a mobile browser) and you can pinch to zoom; the download button and panel are not affected and always stay at phone size. The same happens on iPhone when you open Bilibili with "Request Desktop Website" in Safari.
 
 ### Known limits
 

@@ -2,7 +2,7 @@
 // @name         Bilibili 视频下载（iPhone 可用）
 // @name:en      Bilibili Video Downloader (works on iPhone)
 // @namespace    https://github.com/FinnFinn1f/bilibili-downloader
-// @version      1.2.0
+// @version      1.3.0
 // @downloadURL  https://raw.githubusercontent.com/FinnFinn1f/bilibili-downloader/main/bilibili-downloader.user.js
 // @updateURL    https://raw.githubusercontent.com/FinnFinn1f/bilibili-downloader/main/bilibili-downloader.user.js
 // @description  在 B 站的视频和番剧页面加一个下载按钮：把音视频合并成一个 MP4，或只下载音频。全部在浏览器里完成，不需要电脑或服务器，可在 iPhone 的 Safari 里运行（配合 Userscripts 等脚本扩展）。请只下载你有权保存的内容。
@@ -416,10 +416,13 @@
   }
 
   // ---------- 界面 ----------
+  // 按钮和面板都放在 stage 里。stage 覆盖整个可视区域，并用 zoom 抵消页面的缩放：
+  // 手机上以“电脑版网页”方式显示时页面被整体缩小，脚本自己的界面仍保持手机上的大小。
   const CSS = {
-    fab: 'box-sizing:border-box;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:54px;height:54px;border:0;border-radius:50%;background:#fb7299;color:#fff;'
+    stage: 'position:fixed;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none;',
+    fab: 'box-sizing:border-box;pointer-events:auto;align-self:flex-end;margin:14px 14px calc(14px + env(safe-area-inset-bottom));width:54px;height:54px;border:0;border-radius:50%;background:#fb7299;color:#fff;'
       + 'font:600 15px/54px -apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;',
-    panel: 'position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:440px;max-width:100%;max-height:86vh;overflow:auto;box-sizing:border-box;'
+    panel: 'pointer-events:auto;width:440px;max-width:100%;max-height:86%;min-height:0;overflow:auto;box-sizing:border-box;'
       + 'background:#fff;color:#18191c;border-radius:16px 16px 0 0;box-shadow:0 -8px 32px rgba(0,0,0,.28);'
       + 'padding:14px 16px calc(18px + env(safe-area-inset-bottom));font:15px/1.5 -apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;',
     head: 'display:flex;align-items:flex-start;gap:10px;',
@@ -504,8 +507,30 @@
   const saveBtn = element('button', CSS.primary, t('save'));
   const longPress = element('a', CSS.link, t('longPress'));
   panel.append(head, partRow, qualityRow, audioRow, startBtn, tools, hint, notice, status, progressTrack, saveBtn, longPress);
-  root.append(fab, panel);
+  const stage = element('div', CSS.stage);
+  stage.append(fab, panel);
+  root.append(stage);
   show(panel, false);
+
+  // 让 stage 贴着可视区域，并抵消页面缩放：页面缩小到 scale 倍，界面就放大 1/scale 倍。
+  // 四条边都显式写出来（zoom 会把这些长度一并放大，所以先乘回去）；带 zoom 的元素不能靠“四边贴齐”自动铺满。
+  function fitStage() {
+    const vv = window.visualViewport;
+    const scale = vv ? vv.scale : 1; // 桌面浏览器里恒为 1
+    const left = vv ? vv.offsetLeft : 0, top = vv ? vv.offsetTop : 0;
+    const width = vv ? vv.width : innerWidth, height = vv ? vv.height : innerHeight;
+    stage.style.zoom = String(1 / scale);
+    stage.style.left = left * scale + 'px';
+    stage.style.top = top * scale + 'px';
+    stage.style.width = width * scale + 'px';
+    stage.style.height = height * scale + 'px';
+  }
+  fitStage();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitStage);
+    window.visualViewport.addEventListener('scroll', fitStage);
+  }
+  window.addEventListener('resize', fitStage);
 
   const state = { id: null, info: null, part: 0, options: null, seconds: 0, job: null, ticket: 0, url: null };
   const idle = () => { statusText.textContent = t('keepScreen'); show(cancelBtn, false); show(progressTrack, false); [startBtn, audioOnlyBtn].forEach((b) => { b.disabled = false; }); };
@@ -729,6 +754,6 @@
   document.body.appendChild(host);
 
   // 留给调试和自动化测试用的入口
-  window.__biliDownloader = { version: '1.2.0', api, pgc, parseId, loadInfo, fetchStream, readTrack, mux, open, startMux, state,
+  window.__biliDownloader = { version: '1.3.0', api, pgc, parseId, loadInfo, fetchStream, readTrack, mux, open, startMux, state,
     ui: { fab, panel, qualitySelect, audioSelect, partSelect, startBtn, audioOnlyBtn, singleLink, notice, statusText, saveBtn, longPress } };
 })();

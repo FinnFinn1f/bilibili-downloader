@@ -113,9 +113,13 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setUserAgentString(USER_AGENT);
-        web.getSettings().setSupportZoom(false);
-        web.getSettings().setBuiltInZoomControls(false);
-        // 不开“宽视口”：布局宽度等于屏幕宽度，脚本的悬浮按钮和面板才会落在屏幕内、保持手机尺寸
+        // 像手机浏览器里的“电脑版网页”：整页缩小到刚好一屏宽，可以两指缩放。
+        // 脚本自己的按钮和面板会反向补偿这个缩放，始终保持手机上的大小
+        web.getSettings().setUseWideViewPort(true);
+        web.getSettings().setLoadWithOverviewMode(true);
+        web.getSettings().setSupportZoom(true);
+        web.getSettings().setBuiltInZoomControls(true);
+        web.getSettings().setDisplayZoomControls(false);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         if (isAppDebuggable()) WebView.setWebContentsDebuggingEnabled(true); // chrome://inspect 排查问题用
         web.addJavascriptInterface(new Bridge(), "__android");
@@ -164,11 +168,11 @@ public class MainActivity extends Activity {
             if (url.startsWith(prefix)) { match = true; break; }
         }
         if (!match) return;
-        // B 站桌面页面把布局宽度写死成远超手机屏幕的值（页面加载完还会再改一次），
-        // 固定在“右下角”的按钮会落到屏幕外。这里把视口改回屏幕宽度，并在页面再改时立刻改回来
-        web.evaluateJavascript("(function(){var want='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';"
+        // B 站电脑页面的自然宽度是 1100 像素（视频页不写视口、番剧页写成屏幕宽度，加载完还会再改一次）。
+        // 统一固定成 1100 且不限制缩放，WebView 才会把整页缩小到一屏宽；页面再改回去时立刻改回来
+        web.evaluateJavascript("(function(){var want='width=1100';"
                 + "var apply=function(){var m=document.querySelector('meta[name=viewport]');"
-                + "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}"
+                + "if(!m){m=document.createElement('meta');m.name='viewport';(document.head||document.documentElement).appendChild(m);}"
                 + "if(m.content!==want)m.content=want;};apply();"
                 + "if(!window.__viewportGuard){window.__viewportGuard=new MutationObserver(apply);"
                 + "window.__viewportGuard.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['content']});}})()", null);

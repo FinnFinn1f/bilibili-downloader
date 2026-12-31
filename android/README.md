@@ -22,7 +22,7 @@ app/src/main/assets/host.js                                       安卓侧适�
 
 两个在真机上会遇到、已经处理掉的坑：
 
-- B 站桌面页面把布局宽度写死在 1100 像素，页面加载完还会再改一次视口，固定在右下角的按钮会落到手机屏幕外。`MainActivity` 把视口改回屏幕宽度，并用 MutationObserver 守着。
+- B 站电脑页面的自然宽度是 1100 像素（视频页不写视口、番剧页写成屏幕宽度，加载完还会再改一次）。`MainActivity` 把视口固定成 1100 并打开“缩放适配”，整页缩小到一屏宽、可两指缩放；脚本自己的按钮和面板会反向补偿这个缩放，始终保持手机上的大小。
 - 系统下载器（DownloadManager）只在“已验证可上网”的网络上工作，连不上验证服务器的手机上任务会永远等待。所以单文件由应用自己用 HttpURLConnection 下载。
 
 ### 构建
@@ -58,7 +58,7 @@ app/src/main/assets/host.js                                       Android side o
 
 Two pitfalls that also show up on real phones, already handled:
 
-- Bilibili's desktop page hard-codes a 1100 px layout width and re-sets the viewport after load, which pushes the fixed-position button off a phone screen. `MainActivity` forces the viewport back to the screen width and keeps a MutationObserver guard.
+- Bilibili's desktop page is naturally 1100 px wide (the video page sets no viewport, the bangumi page says device-width, and the page re-sets it after load). `MainActivity` pins the viewport to 1100 and turns on overview mode, so the whole page is zoomed out to the screen width and supports pinch zoom; the userscript's own button and panel compensate for that zoom and always stay at phone size.
 - The system DownloadManager only runs on networks Android has validated, so on phones that cannot reach the validation server a job waits forever. The app therefore downloads single files itself with HttpURLConnection.
 
 ### Build
