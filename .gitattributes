@@ -1,0 +1,5 @@
+# 批处理文件必须保持 CRLF，否则 cmd 在部分语法下会出错
+*.bat text eol=crlf
+# Gradle 的启动脚本必须保持 LF，否则在 macOS / Linux 上会报 “bad interpreter”
+gradlew text eol=lf
+*.js text eol=lf

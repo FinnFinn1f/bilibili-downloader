@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.finnfinn.bilidownloader'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.finnfinn.bilidownloader'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 自用的小工具：直接用本机的调试密钥签名，省去保管发布密钥的麻烦（以后要上应用商店再换）
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 没有任何第三方依赖：只有一个 WebView 和用户脚本
+dependencies {
+}

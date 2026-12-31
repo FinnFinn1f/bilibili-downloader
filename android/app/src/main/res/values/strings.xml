@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">B站下载</string>
+    <string name="address_hint">粘贴 B 站视频或番剧链接</string>
+    <string name="go">打开</string>
+    <string name="saved_to">已保存到 %1$s</string>
+    <string name="download_started">已开始下载：%1$s</string>
+    <string name="save_failed">保存失败：%1$s</string>
+    <string name="load_error">页面加载失败：%1$s</string>
+</resources>

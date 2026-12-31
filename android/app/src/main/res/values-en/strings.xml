@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bilibili Downloader</string>
+    <string name="address_hint">Paste a Bilibili video or bangumi link</string>
+    <string name="go">Go</string>
+    <string name="saved_to">Saved to %1$s</string>
+    <string name="download_started">Download started: %1$s</string>
+    <string name="save_failed">Save failed: %1$s</string>
+    <string name="load_error">Failed to load the page: %1$s</string>
+</resources>
